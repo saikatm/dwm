@@ -546,6 +546,8 @@ static const Rule rules[] = {
 	RULE(.class = "Lxappearance",      .isfloating = 1)
 	RULE(.class = "megasync",      	   .isfloating = 1)
 	RULE(.class = "MEGAsync",      	   .isfloating = 1)
+	RULE(.class = "localsend",     	   .isfloating = 1)
+	RULE(.class = "Localsend",         .isfloating = 1)	
 };
 
 #if MONITOR_RULES_PATCH
@@ -944,7 +946,6 @@ static const char *statuscmd[] = { "/bin/sh", "-c", NULL, NULL };
 static const char* firefoxcmd[] = {"firefox", NULL};
 static const Key on_empty_keys[] = {
 	/* modifier key            function                argument */
-	{ 0,        XK_f,          spawn,                  {.v = firefoxcmd } },
 };
 #endif // ON_EMPTY_KEYS_PATCH
 
@@ -1057,20 +1058,29 @@ ResourcePref resources[] = {
 static const Key keys[] = {
 
 	/* App launchers */
-	{ MODKEY|ControlMask,           XK_f,  spawn, SHCMD("firefox") },                                          // free
-	{ MODKEY|ControlMask,           XK_g,  spawn, SHCMD("googles-chrome-stable") },                             // was b→conflict, now w
-	{ MODKEY|ControlMask,           XK_y,  spawn, SHCMD("st -e htop") },                                    // was h→conflict, now y
-	{ MODKEY|ControlMask,           XK_e,  spawn, SHCMD("thunar") },                                         // was d→conflict, now e
-	{ MODKEY|ControlMask,           XK_c,  spawn, SHCMD("galculator") },                                 // free
-	{ MODKEY|ControlMask,           XK_o,  spawn, SHCMD("gnome-clocks") },                                     // was x→conflict, now o
+	{ MODKEY|ControlMask,           XK_b,  spawn, SHCMD("firefox") },
+	{ MODKEY|ControlMask,           XK_g,  spawn, SHCMD("chromium") },
+	{ MODKEY|ControlMask,           XK_h,  spawn, SHCMD("st -e htop") },
+	{ MODKEY|ControlMask,           XK_f,  spawn, SHCMD("flea") },
+	{ MODKEY|ControlMask,           XK_c,  spawn, SHCMD("galculator") },
+	{ MODKEY|ControlMask,           XK_n,  spawn, SHCMD("notion-desktop") },
 
-/* Web apps */
-	{ MODKEY|ControlMask|ShiftMask, XK_t,  spawn, SHCMD("google-chrome --app=https://www.todoist.com/app") },  // was t→conflict, now Shift+t
-	// { MODKEY|ControlMask,           XK_n,  spawn, SHCMD("google-chrome --app=https://www.notion.so") },        // free
-	{ MODKEY|ControlMask,           XK_a,  spawn, SHCMD("google-chrome --app=https://chatgpt.com") },          // free
+	/* Web apps */
+	{ MODKEY|ControlMask,           XK_a,  spawn, SHCMD("google-chrome --app=https://claude.ai/") },
+	{ MODKEY|ControlMask,           XK_j,  spawn, SHCMD("google-chrome --app=https://chatgpt.com/") },
+	{ MODKEY|ControlMask,           XK_z,  spawn, SHCMD("google-chrome --app=https://kite.zerodha.com/") },
+	{ MODKEY|ControlMask,           XK_t,  spawn, SHCMD("google-chrome --app=https://in.tradingview.com/chart") },
+	{ MODKEY|ControlMask,           XK_w,  spawn, SHCMD("google-chrome --app=https://web.whatsapp.com/") },
+	{ MODKEY|ControlMask,           XK_x,  spawn, SHCMD("google-chrome --app=https://auth.ente.com/") },
+	{ MODKEY|ControlMask,           XK_m,  spawn, SHCMD("google-chrome --app=https://mega.nz/fm/") },
+	{ MODKEY|ControlMask,           XK_s,  spawn, SHCMD("google-chrome --app=https://drive.google.com/drive/my-drive") },
+	{ MODKEY|ControlMask,           XK_d,  spawn, SHCMD("google-chrome --app=https://app.todoist.com/") },
+	{ MODKEY|ControlMask,           XK_k,  spawn, SHCMD("google-chrome --app=https://keep.google.com/") },
+	{ MODKEY|ControlMask,           XK_e,  spawn, SHCMD("google-chrome --app=https://calendar.notion.so/") }, 
 
 /* Utilities */
 	{ 0,                            XK_Print, spawn, SHCMD("flameshot gui") },
+	{ MODKEY,                       XK_Escape, spawn, SHCMD("~/.dwm/powermenu.sh") },
 	{ MODKEY,                       XK_space, spawn, SHCMD("rofi -show drun") },
 	
 	/* modifier                     key            function                argument */
@@ -1257,7 +1267,7 @@ static const Key keys[] = {
 	{ MODKEY|ShiftMask,             XK_F5,         xrdb,                   {.v = NULL } },
 	#endif // XRDB_PATCH | XRESOURCES_PATCH
 	{ MODKEY,                       XK_t,          setlayout,              {.v = &layouts[0]} },
-	{ MODKEY,                       XK_f,          setlayout,              {.v = &layouts[1]} },
+	{ MODKEY,                       XK_g,          setlayout,              {.v = &layouts[1]} },
 	{ MODKEY,                       XK_m,          setlayout,              {.v = &layouts[2]} },
 	#if COLUMNS_LAYOUT
 	{ MODKEY,                       XK_c,          setlayout,              {.v = &layouts[3]} },
@@ -1309,7 +1319,7 @@ static const Key keys[] = {
 	{ MODKEY|ShiftMask,             XK_y,          togglefakefullscreen,   {0} },
 	#endif // FAKEFULLSCREEN_CLIENT_PATCH
 	#if FULLSCREEN_PATCH
-	{ MODKEY|ShiftMask,             XK_f,          fullscreen,             {0} },
+	{ MODKEY,                       XK_f,          togglefullscreen,       {0} },
 	#endif // FULLSCREEN_PATCH
 	#if STICKY_PATCH
 	{ MODKEY|ShiftMask,             XK_s,          togglesticky,           {0} },

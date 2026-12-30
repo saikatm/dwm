@@ -1,3 +1,72 @@
+# dwm-flexipatch: personal build
+
+`Mod` = `Super`.
+
+## Install
+
+### 1. Dependencies (Xubuntu/Ubuntu)
+
+```sh
+# build
+sudo apt install build-essential git libx11-dev libxft-dev libxinerama-dev libfreetype-dev libfontconfig1-dev
+# runtime
+sudo apt install suckless-tools rofi flameshot galculator htop chromium-browser
+```
+
+- **st** (terminal): build from source.
+  ```sh
+  git clone https://github.com/bakkeby/st-flexipatch.git
+  cd st-flexipatch
+  sudo make clean install
+  ```
+- **Google Chrome** (web apps):
+  ```sh
+  wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+  sudo apt install ./google-chrome-stable_current_amd64.deb
+  ```
+- **Flea** (file manager): see <https://github.com/thisisgm/flea>. It is built for Omarchy (Wayland), so it may not run under dwm on X11. `thunar` is an alternative; change the `flea` line in `config.h`.
+- **Font:** JetBrainsMono Nerd Font.
+- **Status bar:** slstatus, built from source.
+
+### 2. Build
+
+From this dwm source directory:
+
+```sh
+sudo make clean install
+```
+
+### 3. Reload without rebooting
+
+After rebuilding, press `Mod+Ctrl+Shift+Q`. This needs `RESTARTSIG_PATCH` set to `1` in `patches.h`.
+
+`Mod+Shift+Q` (without `Ctrl`) quits dwm.
+
+## Customize
+
+- `config.h`: keys, apps, colours, fonts, gaps, window rules.
+- `patches.h`: enable (`1`) or disable (`0`) patches.
+
+After any change, run `sudo make clean install`, then reload.
+
+## App shortcuts (`MOD+`)
+
+| Key | Opens | Key | Opens |
+|---|---|---|---|
+| `B` | Firefox | `W` | WhatsApp |
+| `G` | Chromium | `X` | Ente Auth |
+| `H` | htop | `M` | MEGA |
+| `F` | Flea | `S` | Google Drive |
+| `C` | Calculator | `D` | Todoist |
+| `N` | Notion | `K` | Google Keep |
+| `A` | Claude | `E` | Notion Calendar |
+| `J` | ChatGPT | `Z` | Kite |
+| `T` | TradingView | | |
+
+---
+
+## About dwm-flexipatch
+
 This dwm 6.8 (2bb919e, 2026-03-08) side project has a different take on dwm patching. It uses preprocessor directives to decide whether or not to include a patch during build time. Essentially this means that this build, for better or worse, contains both the patched _and_ the original code. The aim being that you can select which patches to include and the build will contain that code and nothing more. Due to the complexity of some of the patches dwm-flexipatch has diverged from mainstream dwm by making some core patches non-optional for maintenance reasons. For the classic dwm-flexipatch build refer to branch [dwm-flexipatch-1.0](https://github.com/bakkeby/dwm-flexipatch/tree/dwm-flexipatch-1.0).
 
 For example to include the `alpha` patch then you would only need to flip this setting from 0 to 1 in [patches.h](https://github.com/bakkeby/dwm-flexipatch/blob/master/patches.def.h):
@@ -15,9 +84,8 @@ If you are experiencing issues then you may want to check out the [Known Issues]
 
 Browsing patches? There is a [map of patches](https://coggle.it/diagram/X9IiSSM6PTWOM9Wz) diagram which tries to organise patches into categories.
 
----
-
-### Changelog:
+<details>
+<summary><b>Changelog</b></summary>
 
 2026-05-17 - Added the dragfact patch
 
@@ -252,6 +320,8 @@ Browsing patches? There is a [map of patches](https://coggle.it/diagram/X9IiSSM6
 2019-09-06 - Added attachabove, attachaside, attachbelow, attachbottom, autostart, fancybar, focusonnetactive and losefullscreen patches
 
 2019-09-05 - Alpha, systray, togglefullscreen, tagallmon, tagmonfixfs, tagswapmon, pertag and zoomswap patches added
+
+</details>
 
 ### Patches included:
 
